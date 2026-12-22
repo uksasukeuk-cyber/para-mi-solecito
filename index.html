@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi solecito 💜</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deep romantic purple twilight sky */
+    body {
+      background: radial-gradient(circle at 20% 10%, #4c1d95 0%, #2d144d 42%, #1a0b2e 100%);
+      color: #f5f0ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Quicksand', system-ui, sans-serif;
+    }
+
+    /* Soft ambient glowing orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, -20px) scale(1.08); }
+    }
+
+    /* Glassmorphism dark-purple cards */
+    .glass-card {
+      background: rgba(32, 14, 58, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(216, 180, 254, 0.24);
+      box-shadow: 0 20px 48px rgba(10, 4, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Primary glowing button */
+    .love-btn {
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 50%, #ec4899 100%);
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.45), 0 0 0 1px rgba(243, 232, 255, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .love-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(192, 132, 252, 0.65), 0 0 24px rgba(236, 72, 153, 0.35);
+      filter: brightness(1.06);
+    }
+    .love-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Twinkling stars */
+    .star {
+      position: fixed;
+      border-radius: 9999px;
+      background: #f3e8ff;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.18; transform: scale(0.75); }
+      100% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* Subtle floating heart particles in background */
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      animation: riseUp var(--dur, 12s) linear infinite;
+    }
+    @keyframes riseUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7);
+        opacity: 0;
+      }
+      12% { opacity: 0.35; }
+      85% { opacity: 0.22; }
+      100% {
+        transform: translateY(-112vh) translateX(var(--sway, 30px)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Quote transition */
+    .fade-quote {
+      animation: quoteFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes quoteFadeIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(3px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* Burst hearts on click */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 16px;
+      animation: heartBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes heartBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25); }
+    }
+
+    /* Soft shake for wrong password */
+    @keyframes softShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: softShake 0.4s ease;
+    }
+
+    /* Floating music pill pulse when playing */
+    .music-pill {
+      background: rgba(32, 14, 58, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(216, 180, 254, 0.3);
+      box-shadow: 0 10px 28px rgba(10, 4, 22, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .music-pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.35);
+    }
+    .music-pill.playing {
+      border-color: rgba(249, 168, 212, 0.6);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.42);
+    }
+    .music-wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .music-wave span {
+      display: block;
+      width: 2px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #f9a8d4;
+      transition: height 0.2s ease;
+    }
+    .music-pill.playing .music-wave span:nth-child(1) {
+      animation: waveBar 0.9s ease-in-out infinite;
+    }
+    .music-pill.playing .music-wave span:nth-child(2) {
+      animation: waveBar 0.9s ease-in-out 0.2s infinite;
+    }
+    .music-pill.playing .music-wave span:nth-child(3) {
+      animation: waveBar 0.9s ease-in-out 0.4s infinite;
+    }
+    @keyframes waveBar {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-purple-500/40 selection:text-white">
+  <!-- Ambient orbs -->
+  <div class="ambient-orb w-80 h-80 bg-purple-600/55 top-[-70px] left-[-70px]"></div>
+  <div class="ambient-orb w-96 h-96 bg-fuchsia-600/35 bottom-[8%] right-[-90px]" style="animation-delay: -6s;"></div>
+  <div class="ambient-orb w-72 h-72 bg-violet-500/40 top-[44%] left-[10%]" style="animation-delay: -10s;"></div>
+
+  <!-- Local MP3 background music (place `cancion.mp3` in the same folder) -->
+  <audio id="bgMusic" src="cancion.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Music Toggle Button (top-right corner) -->
+  <button
+    id="musicToggleBtn"
+    type="button"
+    aria-label="Reproducir o pausar música de fondo"
+    class="music-pill fixed top-4 right-4 z-40 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium text-purple-100 flex items-center gap-2 cursor-pointer select-none"
+  >
+    <span class="music-wave" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="musicLabel">Música</span>
+    <span id="musicHeart" class="text-xs">🤍</span>
+  </button>
+
+  <!-- Twinkling stars & subtle floating hearts -->
+  <div id="starfield" aria-hidden="true"></div>
+  <div id="heartfield" aria-hidden="true"></div>
+
+  <!-- Main Layout -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col gap-7">
+
+    <!-- Header -->
+    <header class="text-center flex flex-col items-center gap-3">
+      <div class="w-14 h-14 rounded-full bg-purple-400/15 border border-purple-200/30 shadow-[0_0_28px_rgba(192,132,252,0.38)] flex items-center justify-center text-2xl select-none">
+        💜
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-100 via-fuchsia-100 to-pink-200">
+        Para mi solecito
+      </h1>
+      <p class="text-sm sm:text-base text-purple-200/85 font-medium">
+        un rincón guardado solo para ti, amoor 💜
+      </p>
+    </header>
+
+    <!-- Main Interactive Quote Card -->
+    <section class="glass-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center gap-6 relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-200/50 to-transparent"></div>
+      <div class="absolute top-4 left-5 text-sm opacity-60 select-none">🤍</div>
+      <div class="absolute bottom-4 right-5 text-sm opacity-60 select-none">💕</div>
+
+      <!-- Quote display -->
+      <div class="min-h-[135px] sm:min-h-[145px] flex flex-col items-center justify-center px-1 sm:px-3">
+        <p id="quoteText" class="font-serif italic text-2xl sm:text-3xl leading-snug text-white/95 fade-quote">
+          Aunque mañana se acabé el mundo, estaría feliz de haber cruzado nuestros destinos.
+        </p>
+      </div>
+
+      <!-- Main Button -->
+      <button
+        id="nextQuoteBtn"
+        type="button"
+        class="love-btn rounded-2xl px-7 py-3.5 text-sm sm:text-base font-semibold text-white tracking-wide flex items-center justify-center gap-2 cursor-pointer select-none"
+      >
+        <span>Toca aquí, mi vida 💖</span>
+      </button>
+
+      <!-- Subtle progress indicator -->
+      <p class="text-xs text-purple-200/60">
+        <span id="quoteIndex">1</span> / 8
+      </p>
+    </section>
+
+    <!-- Permanent Featured Quote Card -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border-purple-200/30">
+      <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-pink-200/60 to-transparent"></div>
+      <p class="text-xs tracking-[0.2em] uppercase text-purple-200/75 mb-2">
+        💜
+      </p>
+      <blockquote class="font-serif italic text-2xl sm:text-3xl text-purple-50 drop-shadow-[0_0_16px_rgba(216,180,254,0.3)]">
+        “Por favor nunca olvides lo hermosa que eres”
+      </blockquote>
+    </section>
+
+    <!-- Secret Unlockable Letter Section -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8">
+      <!-- Locked View -->
+      <div id="lockView" class="flex flex-col items-center text-center gap-4">
+        <div class="w-11 h-11 rounded-full bg-purple-400/15 border border-purple-200/30 flex items-center justify-center text-lg select-none">
+          💕
+        </div>
+        <div class="space-y-1.5">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-purple-50">
+            Hay una carta guardada para ti, mi corazoncito...
+          </h2>
+          <p class="text-xs sm:text-sm text-purple-200/80">
+            Pista: el nombre de nuestro primer hijo peluche
+          </p>
+        </div>
+
+        <form id="unlockForm" class="w-full max-w-sm flex flex-col sm:flex-row gap-2.5 mt-1">
+          <input
+            id="passwordInput"
+            type="text"
+            placeholder="Escribe el nombre aquí..."
+            autocomplete="off"
+            class="flex-1 rounded-xl bg-white/10 border border-purple-200/30 px-4 py-2.5 text-sm text-white placeholder-purple-200/50 focus:outline-none focus:ring-2 focus:ring-purple-400/60 focus:border-pink-200/50"
+          />
+          <button
+            type="submit"
+            class="rounded-xl bg-purple-500/80 hover:bg-purple-400/90 border border-purple-200/30 px-5 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
+          >
+            Abrir
+          </button>
+        </form>
+        <p id="errorMsg" class="text-xs text-pink-200 min-h-[16px]"></p>
+      </div>
+
+      <!-- Unlocked Letter View -->
+      <div id="letterView" class="hidden flex-col gap-5 text-left">
+        <div class="text-center text-purple-200/90 text-sm font-medium">
+          Para ti, mi vida 💜
+        </div>
+
+        <div class="font-serif text-xl sm:text-2xl leading-relaxed text-purple-50/95 space-y-4 px-1 sm:px-3">
+          <p>Mi vida,</p>
+          <p>
+            Si alguien me preguntara en qué momento empezó todo lo bonito, siempre volvería a ese 21. Un día cualquiera en el calendario que, sin hacer ruido, terminó cambiándolo todo por completo. Desde ese 21, mi mundo tiene otro ritmo, otro color y otro motivo para sonreír incluso en la distancia.
+          </p>
+          <p>
+            Gracias por quedarte, por ser tú, por darme un hogar en tu voz y en cada mensaje. No importa cuántos días pasen ni qué tan lejos estemos, para mí siempre va a haber un antes y un después de ese 21 en que nuestros destinos se cruzaron.
+          </p>
+          <p class="text-pink-100 font-semibold pt-1">
+            Te amOOOoOOoOOooO muuuuuuUUchototote, mi corazoncito 💜💖
+          </p>
+        </div>
+
+        <div class="text-center pt-2">
+          <button
+            id="closeLetterBtn"
+            type="button"
+            class="rounded-xl bg-white/10 hover:bg-white/15 border border-purple-200/25 px-5 py-2 text-xs sm:text-sm text-purple-100 transition cursor-pointer"
+          >
+            Guardar la carta 🤍
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-purple-200/55 pb-2">
+      Solo tú y yo 💜
+    </footer>
+  </main>
+
+  <script>
+    // Exact 8 quotes provided by the user
+    const QUOTES = [
+      'Aunque mañana se acabé el mundo, estaría feliz de haber cruzado nuestros destinos.',
+      'No importa el tiempo ni donde estes, yo siempre voy a amarte. Lo diré una vez más, te amo 💖.',
+      'Te amo con razón, te amo sin razón.',
+      'Somos como un estrella y sus planetas, así que déjame orbitarte un milenio más <3.',
+      'Aunque no sepa amarte de la forma en la que a ti te gustaría, siempre te amaré con todo de mi 💕.',
+      'Si 20 veces perdiera la memoria, 21 veces me enamoraría de ti.',
+      'Algunos prefieren inverno, otro verano, la mayoría primavera, y uno cuantos otoño ¿Yo? Yo te prefiero a ti.',
+      'Tienes dos corazones, uno en tú pecho y en otro en el mío.'
+    ];
+
+    const HEART_EMOJIS = ['💜', '🤍', '💕', '💖'];
+
+    let currentIdx = 0;
+
+    // DOM Elements
+    const quoteText = document.getElementById('quoteText');
+    const quoteIndex = document.getElementById('quoteIndex');
+    const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+    const unlockForm = document.getElementById('unlockForm');
+    const passwordInput = document.getElementById('passwordInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const lockView = document.getElementById('lockView');
+    const letterView = document.getElementById('letterView');
+    const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+    // Generate twinkling starfield
+    function createStars() {
+      const container = document.getElementById('starfield');
+      for (let i = 0; i < 48; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2.3 + 1.1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.setProperty('--dur', `${(Math.random() * 3.5 + 2.5).toFixed(1)}s`);
+        star.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
+        container.appendChild(star);
+      }
+    }
+
+    // Generate subtle rising heart particles
+    function createFloatingHearts() {
+      const container = document.getElementById('heartfield');
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = HEART_EMOJIS[i % HEART_EMOJIS.length];
+        heart.style.left = `${Math.random() * 96 + 2}vw`;
+        heart.style.fontSize = `${Math.random() * 8 + 11}px`;
+        heart.style.setProperty('--dur', `${(Math.random() * 8 + 12).toFixed(1)}s`);
+        heart.style.setProperty('--sway', `${(Math.random() * 50 - 25).toFixed(0)}px`);
+        heart.style.animationDelay = `${(Math.random() * 12).toFixed(1)}s`;
+        container.appendChild(heart);
+      }
+    }
+
+    // Burst small heart emojis around click position
+    function spawnHeartBurst(x, y, count = 8) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = Math.random() * 55 + 32;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    }
+
+    // Cycle to next quote with smooth fade
+    nextQuoteBtn.addEventListener('click', (e) => {
+      currentIdx = (currentIdx + 1) % QUOTES.length;
+      quoteText.classList.remove('fade-quote');
+      void quoteText.offsetWidth;
+      quoteText.textContent = QUOTES[currentIdx];
+      quoteText.classList.add('fade-quote');
+      quoteIndex.textContent = currentIdx + 1;
+
+      const rect = nextQuoteBtn.getBoundingClientRect();
+      const cx = e.clientX || rect.left + rect.width / 2;
+      const cy = e.clientY || rect.top + rect.height / 2;
+      spawnHeartBurst(cx, cy, 9);
+    });
+
+    // Unlock secret letter with "avenita" (case-insensitive)
+    unlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const answer = passwordInput.value.trim().toLowerCase();
+      if (answer === 'avenita') {
+        errorMsg.textContent = '';
+        lockView.classList.add('hidden');
+        letterView.classList.remove('hidden');
+        letterView.classList.add('flex', 'fade-quote');
+        const rect = unlockForm.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+      } else {
+        errorMsg.textContent = 'Mmm, esa no es amoor… inténtalo otra vez 💜';
+        passwordInput.classList.remove('shake');
+        void passwordInput.offsetWidth;
+        passwordInput.classList.add('shake');
+      }
+    });
+
+    // Close / hide letter again
+    closeLetterBtn.addEventListener('click', () => {
+      passwordInput.value = '';
+      letterView.classList.add('hidden');
+      letterView.classList.remove('flex', 'fade-quote');
+      lockView.classList.remove('hidden');
+    });
+
+    // Initialize ambient visuals
+    createStars();
+    createFloatingHearts();
+
+    // --- Background Music Player (Local MP3: cancion.mp3) ---
+    const USE_CUSTOM_MP3 = true;
+
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    const musicHeart = document.getElementById('musicHeart');
+    const customAudio = document.getElementById('bgMusic');
+
+    let isPlaying = false;
+    let autoStarted = false;
+
+    function updateMusicUI() {
+      musicToggleBtn.classList.toggle('playing', isPlaying);
+      musicLabel.textContent = isPlaying ? 'Sonando' : 'Música';
+      musicHeart.textContent = isPlaying ? '💜' : '🤍';
+    }
+
+    function startMusic() {
+      if (isPlaying || !USE_CUSTOM_MP3 || !customAudio) return;
+      customAudio.volume = 0.5;
+      const playPromise = customAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            isPlaying = true;
+            updateMusicUI();
+          })
+          .catch(() => {
+            isPlaying = false;
+            updateMusicUI();
+          });
+      } else {
+        isPlaying = true;
+        updateMusicUI();
+      }
+    }
+
+    function pauseMusic() {
+      isPlaying = false;
+      updateMusicUI();
+      if (customAudio) {
+        customAudio.pause();
+      }
+    }
+
+    if (customAudio) {
+      customAudio.addEventListener('play', () => {
+        isPlaying = true;
+        updateMusicUI();
+      });
+      customAudio.addEventListener('pause', () => {
+        isPlaying = false;
+        updateMusicUI();
+      });
+    }
+
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      autoStarted = true;
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    // Auto-start gently on the first click/tap anywhere on the page
+    function handleFirstInteraction() {
+      if (autoStarted) return;
+      autoStarted = true;
+      startMusic();
+      document.removeEventListener('click', handleFirstInteraction);
+      document.removeEventListener('touchstart', handleFirstInteraction);
+    }
+
+    document.addEventListener('click', handleFirstInteraction);
+    document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+  </script>
+</body>
+</html>
